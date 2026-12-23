@@ -1,18 +1,15 @@
 import { createClient } from "@/lib/supabase/server";
 import { ProductCard } from "@/components/ui/product-card";
 
-type ProductCatalogProps = {
-  limit?: number;
-};
-
-export async function ProductCatalog({ limit = 6 }: ProductCatalogProps) {
+export async function ProductCatalog() {
   const supabase = await createClient();
   const { data: products, error } = await supabase
     .from("investment_products")
-    .select("id,name,product_type,description,risk_summary,liquidity_terms")
+    .select(
+      "id,slug,name,product_type,short_description,description,risk_summary,liquidity_terms,minimum_investment_minor,maximum_investment_minor,duration_days,fees_and_charges,eligibility_requirements,terms_and_conditions,return_methodology",
+    )
     .eq("status", "published")
-    .order("created_at", { ascending: false })
-    .limit(limit);
+    .order("created_at", { ascending: false });
 
   if (error) {
     console.error("Could not load the published investment catalogue:", error.message);

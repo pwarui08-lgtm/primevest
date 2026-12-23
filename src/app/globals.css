@@ -35,6 +35,11 @@ body {
   color: var(--foreground);
 }
 
+body:has([data-welcome-screen]) > header,
+body:has([data-welcome-screen]) > footer {
+  display: none;
+}
+
 ::selection {
   background: #dce7ff;
   color: #07143f;

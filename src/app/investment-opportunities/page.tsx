@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProductCatalog } from "@/components/products/product-catalog";
 import { PageIntro } from "@/components/ui/page-intro";
+import { requireCurrentUser } from "@/lib/auth/current-user";
 
 export const metadata: Metadata = {
   title: "Investment products",
   description: "Review published investment product information, terms and risk details.",
 };
 
-export default function InvestmentOpportunitiesPage() {
+async function ProductCatalogue() {
+  await requireCurrentUser();
+
   return (
-    <main id="main-content" className="flex-1">
+    <>
       <PageIntro
         eyebrow="Investment products · KES"
         title="Review published products."
@@ -24,6 +27,16 @@ export default function InvestmentOpportunitiesPage() {
           <ProductCatalog />
         </Suspense>
       </section>
+    </>
+  );
+}
+
+export default function InvestmentOpportunitiesPage() {
+  return (
+    <main id="main-content" className="flex-1">
+      <Suspense fallback={<p className="mx-auto max-w-7xl px-5 py-10 text-navy/65">Loading products…</p>}>
+        <ProductCatalogue />
+      </Suspense>
     </main>
   );
 }

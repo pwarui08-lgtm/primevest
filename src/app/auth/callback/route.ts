@@ -4,12 +4,12 @@ import { createClient } from "@/lib/supabase/server";
 
 function getSafeDestination(value: string | null) {
   if (!value || !value.startsWith("/") || value.startsWith("//")) {
-    return "/dashboard";
+    return "/investment-opportunities";
   }
   const baseUrl = new URL("https://primevest.invalid");
   const destination = new URL(value, baseUrl);
   if (destination.origin !== baseUrl.origin) {
-    return "/dashboard";
+    return "/investment-opportunities";
   }
   return `${destination.pathname}${destination.search}${destination.hash}`;
 }

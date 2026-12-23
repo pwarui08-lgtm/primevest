@@ -81,7 +81,7 @@ export async function registerAction(
     email,
     password,
     options: {
-      emailRedirectTo: `${siteOrigin}/auth/callback?next=/dashboard`,
+      emailRedirectTo: `${siteOrigin}/auth/callback?next=/investment-opportunities`,
       data: {
         first_name: firstName,
         last_name: lastName,
@@ -157,7 +157,7 @@ export async function loginAction(
     return { error: "Verify your email address before signing in." };
   }
 
-  redirect("/dashboard");
+  redirect("/investment-opportunities");
 }
 
 export async function forgotPasswordAction(
