@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PrimeVest
 
-## Getting Started
+PrimeVest is an investment platform for Kenya. Its current foundation includes a public product catalogue, Supabase email authentication and customer profiles. Deposits, investments and withdrawals are not available until the owner enables them after the required approvals.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20.9 or newer
+- npm
+- A Supabase project
+
+## Local setup
+
+1. Install packages with `npm install`.
+2. Copy `.env.example` to `.env.local`.
+3. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `NEXT_PUBLIC_SITE_URL` in `.env.local`. Never use a service-role or payment secret in a `NEXT_PUBLIC_` variable or commit `.env.local`.
+4. Run `npm run dev`.
+
+## Supabase setup
+
+Run the numbered scripts in `supabase/sql/` in order using the Supabase SQL Editor:
+
+1. `003_profiles.sql` creates the profile table, its least-privilege RLS policies and the signup trigger.
+2. `004_investment_products.sql` creates a published-product catalogue with public read-only access. It does not insert products or grant client write access.
+
+Enable email confirmation in Supabase Auth before allowing registration. Add the local and production `/auth/callback` URLs to the Auth redirect allow list. Configure the confirmation and password recovery email templates to use Supabase's `{{ .ConfirmationURL }}`. Configure custom SMTP in the Supabase dashboard using your provider's credentials; never add those credentials to this repository.
+
+Set the application URL to `http://localhost:3000` for local work and to the verified HTTPS production origin after deployment. The production URL must be configured as `NEXT_PUBLIC_SITE_URL`.
+
+## Checks
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Investment products only appear after an authorised administrator publishes a product record. Financial actions must remain disabled until licensing and payment-provider approval. See `docs/master-spec.md` for the phase plan and permanent requirements.
