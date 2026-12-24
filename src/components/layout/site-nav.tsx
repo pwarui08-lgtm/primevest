@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const links = [
+  { href: "/dashboard", label: "My account" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/investment-opportunities", label: "Investment products" },
   { href: "/about", label: "About" },

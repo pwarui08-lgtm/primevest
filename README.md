@@ -21,6 +21,8 @@ Run the numbered scripts in `supabase/sql/` in order using the Supabase SQL Edit
 
 1. `003_profiles.sql` creates the profile table, its least-privilege RLS policies and the signup trigger.
 2. `004_investment_products.sql` creates a published-product catalogue with public read-only access. It does not insert products or grant client write access.
+3. `005_product_catalogue_and_admin.sql` adds product details, administrator access and five draft records.
+4. `006_fix_account_verification.sql` repairs profiles and email verification status.
 
 Enable email confirmation in Supabase Auth before allowing registration. Add the local and production `/auth/callback` URLs to the Auth redirect allow list. Configure the confirmation and password recovery email templates to use Supabase's `{{ .ConfirmationURL }}`. Configure custom SMTP in the Supabase dashboard using your provider's credentials; never add those credentials to this repository.
 

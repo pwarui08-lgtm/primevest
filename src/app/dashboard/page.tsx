@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { logoutAction } from "@/lib/auth/actions";
 import { requireCurrentUser } from "@/lib/auth/current-user";
@@ -45,7 +46,10 @@ async function AccountProfile() {
         Your verified account is ready. Account and investment information will be shown here when available.
       </p>
       <p className="mt-4 text-sm text-navy/60">{user.email}</p>
-      <form action={logoutAction} className="mt-7">
+      <Link href="/investment-opportunities" className="mt-7 inline-flex min-h-11 items-center rounded-xl bg-royal px-5 py-2.5 font-semibold text-white hover:bg-navy">
+        View investment products
+      </Link>
+      <form action={logoutAction} className="mt-4">
         <button type="submit" className="min-h-11 rounded-xl border border-navy/15 px-5 py-2.5 font-semibold text-navy transition hover:bg-cloud focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
           Sign out
         </button>
